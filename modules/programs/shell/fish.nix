@@ -29,7 +29,7 @@
         ls = "eza";
         ll = "eza -la";
         ip = "ip -c";
-        ciasc-vpn = "sudo openfortivpn sslvpn01.ciasc.gov.br:443 --username=granter_gferreira@vpn.ciasc.gov.br";
+        ciasc-vpn = "sudo openvpn --config '/home/ferreira/Downloads/granter_gferreira@vpn.ciasc.gov.br.ovpn'";
       };
       functions = {
         ssh = {
