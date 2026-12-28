@@ -8,7 +8,7 @@
       unstable = import inputs.nixpkgs-unstable {
         system = final.stdenv.hostPlatform.system;
         config.allowUnfree = true;
-        config.permittedInsecurePackages = [];
+        config.permittedInsecurePackages = ["pnpm-11.27.0"]; # build-only dep of vue-language-server; drop once nixpkgs fixes pnpm
       };
     };
 
