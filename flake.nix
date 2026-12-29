@@ -47,5 +47,9 @@
       flake = false;
     };
     sops-nix.url = "github:mic92/sops-nix";
+    tsm-app = {
+      url = "github:exceptionptr/tsm-app-linux";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 }

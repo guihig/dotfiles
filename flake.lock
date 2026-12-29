@@ -821,7 +821,8 @@
         "nixpkgs-unstable": "nixpkgs-unstable",
         "ns-flake": "ns-flake",
         "rubato": "rubato",
-        "sops-nix": "sops-nix"
+        "sops-nix": "sops-nix",
+        "tsm-app": "tsm-app"
       }
     },
     "rubato": {
@@ -885,6 +886,26 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default-linux",
+        "type": "github"
+      }
+    },
+    "tsm-app": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795269240,
+        "narHash": "sha256-XDB1fStse7H4wWjIjFoDHT8fgKgKvlHtbShlDb6xojM=",
+        "owner": "exceptionptr",
+        "repo": "tsm-app-linux",
+        "rev": "e2c34e1965164573d030484619ddbd96e4081152",
+        "type": "github"
+      },
+      "original": {
+        "owner": "exceptionptr",
+        "repo": "tsm-app-linux",
         "type": "github"
       }
     },
