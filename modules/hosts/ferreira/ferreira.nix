@@ -43,6 +43,8 @@
 
       self.modules.nixos.vesktop
       self.modules.nixos.fluxer
+      self.modules.nixos.scalpel
+      self.modules.nixos.puffin
       self.modules.nixos.ranger
       self.modules.nixos.nvim
       self.modules.nixos.fish

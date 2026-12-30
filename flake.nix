@@ -42,6 +42,10 @@
       url = "github:gvolpe/niri-scratchpad";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    puffin = {
+      url = "github:LuizFerK/puffin";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     rubato = {
       url = "github:andOrlando/rubato";
       flake = false;

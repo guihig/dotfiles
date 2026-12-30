@@ -26,6 +26,28 @@
         ${pkgs.util-linux}/bin/setsid -f ${tsm-app}/bin/tsm-app >/dev/null 2>&1 </dev/null
       exit 0
     '';
+
+    # The full Archon App (combat log uploader), not in nixpkgs (only archon-lite is).
+    # Packaged like nixpkgs' archon-lite. To update: change version, then
+    # nix store prefetch-file <url> for the new hash.
+    archon = pkgs.appimageTools.wrapType2 rec {
+      pname = "archon";
+      version = "9.7.121";
+      src = pkgs.fetchurl {
+        url = "https://github.com/RPGLogs/Uploaders-archon/releases/download/v${version}/archon-v${version}.AppImage";
+        hash = "sha256-qv3N3F/2MyfpRN2cWXIBtxgeovk+66qXrWeqO3aaZR4=";
+      };
+      extraInstallCommands = let
+        contents = pkgs.appimageTools.extractType2 {inherit pname version src;};
+      in ''
+        install -Dm444 ${contents}/archon.desktop $out/share/applications/archon.desktop
+        install -Dm444 ${contents}/usr/share/icons/hicolor/512x512/apps/archon.png \
+          $out/share/icons/hicolor/512x512/apps/archon.png
+        substituteInPlace $out/share/applications/archon.desktop \
+          --replace-fail "Exec=AppRun --no-sandbox" "Exec=archon"
+      '';
+      meta.mainProgram = "archon";
+    };
   in {
     home.packages = with pkgs; [
       tsm-app
@@ -34,6 +56,7 @@
       protonplus
       winetricks
       unstable.wowup-cf
+      archon
       (lutris.override {
         extraPkgs = pkgs: [
           # List package dependencies here

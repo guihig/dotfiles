@@ -1,0 +1,13 @@
+name: rpg2d
+root: ~/dev/misc/rpg2d/
+windows:
+  - claude:
+      root: ~/dev/misc/rpg2d/
+      panes:
+        - claude:
+            - claude-personal
+  - term:
+      root: ~/dev/misc/rpg2d/
+      panes:
+        - dev:
+            - nix develop

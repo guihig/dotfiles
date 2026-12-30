@@ -42,3 +42,16 @@ window-rule {
     match app-id=r#"^wow\.exe$"#
     open-on-workspace "5"
 }
+
+// Scalpel's PoE overlay runs under XWayland as a transparent, click-through
+// window on top of the game: float it instead of tiling, don't let it steal
+// focus from the game, and keep it on the game's workspace (see the
+// steam_app rule above). opacity: niri doesn't alpha-blend the transparent
+// areas yet (renders them black, niri-wm/niri#3059), so dim the whole window.
+window-rule {
+    match app-id=r#"^(scalpel|Scalpel)$"#
+    open-floating true
+    open-focused false
+    open-on-workspace "5"
+    opacity 0.8
+}
